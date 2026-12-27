@@ -1,0 +1,21 @@
+# Yahan apni pasand badaliye. "#" wali lines sirf notes hain.
+
+# arXiv categories: cs.AI = AI, cs.LG = machine learning, cs.CL = language/LLMs,
+# cs.SE = software engineering/coding. Poori list: https://arxiv.org/category_taxonomy
+categories = ["cs.AI", "cs.LG", "cs.CL", "cs.SE"]
+
+# Jin papers mein ye shabd title ya abstract mein hon, unhe chhod do.
+exclude = []
+
+# Email mein kitne papers abstract ke saath, aur uske baad kitne sirf title ke saath.
+max_full = 20
+max_titles = 30
+abstract_chars = 450
+
+# Topics aur unke keywords. Chhote-bade letters, plural "s" aur hyphen se farak nahi padta.
+# Title mein mila keyword abstract wale se zyada wazan rakhta hai.
+# Har topic ko email mein barabar jagah milti hai.
+[topics]
+"AI" = ["artificial intelligence", "generative AI", "large language model", "LLM", "language model", "foundation model", "AI agent", "agentic", "multi-agent", "reasoning"]
+"Machine learning" = ["machine learning", "deep learning", "reinforcement learning", "neural network", "transformer", "diffusion model", "fine-tuning", "representation learning"]
+"Coding" = ["code generation", "coding agent", "coding assistant", "programming language", "competitive programming", "source code", "program synthesis", "program repair", "software engineering", "software development", "code review", "debugging", "SWE-bench"]
