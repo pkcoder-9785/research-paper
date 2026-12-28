@@ -38,3 +38,7 @@ Python 3.11 ya naya chahiye, aur kuch install nahi karna.
 
     python paper_alerts.py --preview preview.html    # sirf dekhne ke liye, email nahi jata
     python -m unittest discover -s tests
+
+## Google timer (pakka schedule)
+
+`google-timer.gs` ko [script.google.com](https://script.google.com) par chalaiye. Wo roz subah 9 baje ke aas-paas is workflow ko shuru karta hai. Setup file ke upar likha hai. GitHub token expire ho to naya token `GITHUB_TOKEN` mein daaliye.

@@ -7,7 +7,12 @@ on:
     # Monday-Friday, once a day. When GitHub is on time, that is the 9:07 AM try.
     - cron: "7 1-23/2 * * *"
       timezone: "Asia/Kolkata"
-  workflow_dispatch: # "Run workflow" button, for a test run
+  workflow_dispatch: # "Run workflow" button, and the Google timer in google-timer.gs
+    inputs:
+      only_if_due:
+        description: "Aaj ka email ja chuka ho to dobara mat bhejo"
+        type: boolean
+        default: false
 
 permissions:
   contents: write # to save seen.json
@@ -31,7 +36,7 @@ jobs:
           GMAIL_ADDRESS: ${{ secrets.GMAIL }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-        run: python paper_alerts.py ${{ github.event_name == 'schedule' && '--scheduled' || '' }}
+        run: python paper_alerts.py ${{ (github.event_name == 'schedule' || inputs.only_if_due) && '--scheduled' || '' }}
       - name: Remember which papers were sent
         run: |
           git config user.name "github-actions[bot]"
