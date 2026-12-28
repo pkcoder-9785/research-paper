@@ -102,6 +102,18 @@ class State(unittest.TestCase):
         self.assertEqual(days(NOW - timedelta(days=90)), 14)
 
 
+    def test_is_due(self):
+        def due(now, last=None):
+            return pa.is_due({"last_run": last and last.isoformat()}, now)
+        monday_907 = NOW  # 03:37 UTC
+        self.assertTrue(due(monday_907))
+        self.assertTrue(due(monday_907, NOW - timedelta(days=1)))
+        self.assertTrue(due(NOW + timedelta(hours=12), NOW - timedelta(days=1)))
+        self.assertFalse(due(NOW + timedelta(hours=2), monday_907))
+        self.assertFalse(due(NOW - timedelta(hours=2)))
+        self.assertFalse(due(NOW - timedelta(days=1)))  # Sunday
+
+
 class EndToEnd(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()

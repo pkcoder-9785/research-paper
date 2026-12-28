@@ -18,7 +18,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time as clock, timedelta, timezone
 from email.message import EmailMessage
 from itertools import zip_longest
 from pathlib import Path
@@ -40,6 +40,9 @@ LOOKBACK_DAYS = 5
 FIRST_RUN_DAYS = 3
 MAX_LOOKBACK_DAYS = 14
 KEEP_SEEN_DAYS = 45
+
+# Scheduled runs before this time (IST) do nothing. The day's new papers are out by then.
+SEND_AFTER = clock(8, 45)
 
 
 class FetchError(Exception):
@@ -172,6 +175,15 @@ def window_start(state, now):
     return max(since, now - timedelta(days=MAX_LOOKBACK_DAYS))
 
 
+def is_due(state, now):
+    """Whether a scheduled run should send: weekdays, after SEND_AFTER, once a day."""
+    local = now.astimezone(IST)
+    if local.weekday() >= 5 or local.time() < SEND_AFTER:
+        return False
+    last = state["last_run"]
+    return not last or datetime.fromisoformat(last).astimezone(IST).date() < local.date()
+
+
 # ---------- email ----------
 
 def shorten(text, limit):
@@ -258,6 +270,8 @@ def main(argv=None):
     parser.add_argument("--state", type=Path, default=Path("seen.json"))
     parser.add_argument("--preview", type=Path, metavar="FILE",
                         help="write the email to FILE; send nothing, remember nothing")
+    parser.add_argument("--scheduled", action="store_true",
+                        help="do nothing unless today's email is due and not sent yet")
     args = parser.parse_args(argv)
 
     if not args.preview:
@@ -269,6 +283,9 @@ def main(argv=None):
     config = tomllib.loads(args.config.read_text(encoding="utf-8"))
     state = load_state(args.state)
     now = datetime.now(timezone.utc)
+    if args.scheduled and not is_due(state, now):
+        print("Nothing due now")
+        return
     papers = fetch_papers(config["categories"], window_start(state, now), now)
     new = [p for p in papers if p["id"] not in state["seen"]]
     matches = rank(new, config)

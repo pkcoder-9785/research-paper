@@ -20,12 +20,14 @@ Ye GitHub Actions par chalta hai. Ise chalne ke liye Claude ya kisi paid API ki 
 ## Badalna ho to
 
 - **Topics, keywords, papers ki ginti:** `config.toml`
-- **Time ya din:** `.github/workflows/paper-alerts.yml` mein `cron` line (`"7 9 * * 1-5"` = 9:07 AM, Mon-Fri)
+- **Time:** `paper_alerts.py` mein `SEND_AFTER` (email is time ke baad wali pehli koshish par jata hai)
 
 ## Dhyan rakhiye
 
 - Email ke liye match hue papers `seen.json` mein save hote hain, isliye dobara nahi aate. Ye file apne aap banti hai.
 - Naya paper na ho (jaise arXiv ki chhutti par) to us din email nahi aata.
+- GitHub ka schedule aksar ghanton late chalta hai ya chhoot jata hai. Isliye workflow har 2 ghante mein koshish karta hai, par email din mein ek hi baar jata hai.
+- Email turant chahiye to Actions tab > Paper alerts > Run workflow dabaiye.
 - Run fail ho to Actions tab mein laal nishaan dikhega. Agli run chhoote hue papers bhi dekhti hai, 14 din pichhe tak.
 - Google password badalne par App Password band ho jata hai. Naya banakar secret update kariye.
 - Repo private rakhiye. Public repo mein 60 din tak koi activity na ho to GitHub schedule band kar deta hai.
